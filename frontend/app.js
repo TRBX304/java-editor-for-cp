@@ -17,12 +17,30 @@ const themeBtn = $('themeBtn');
 const compileBox = $('compileBox');
 const MONACO_BASE = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min';
 
-const TEMPLATE = `import java.util.*;
+const TEMPLATE = `import java.io.*;
+import java.util.*;
+import java.util.stream.*;
 
 public class Main {
+    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+    static StringTokenizer st = new StringTokenizer("");
+    static PrintWriter out = new PrintWriter(new BufferedOutputStream(System.out));
+    static String next() { while (!st.hasMoreTokens()) try { st = new StringTokenizer(br.readLine()); } catch (IOException e) { throw new UncheckedIOException(e); } return st.nextToken(); }
+    static int nextInt() { return Integer.parseInt(next()); }
+    static long nextLong() { return Long.parseLong(next()); }
+    static int[] nextInts(int n) { int[] a = new int[n]; for (int i = 0; i < n; i++) a[i] = nextInt(); return a; }
+    static long[] nextLongs(int n) { long[] a = new long[n]; for (int i = 0; i < n; i++) a[i] = nextLong(); return a; }
+    static String[] nextStrs(int n) { String[] a = new String[n]; for (int i = 0; i < n; i++) a[i] = next(); return a; }
+    static ArrayList<Integer> nextIntList(int n) { ArrayList<Integer> a = new ArrayList<>(n); for (int i = 0; i < n; i++) a.add(nextInt()); return a; }
+    static ArrayList<Long> nextLongList(int n) { ArrayList<Long> a = new ArrayList<>(n); for (int i = 0; i < n; i++) a.add(nextLong()); return a; }
+    static ArrayList<String> nextStrList(int n) { ArrayList<String> a = new ArrayList<>(n); for (int i = 0; i < n; i++) a.add(next()); return a; }
+    static void ans(int[] a) { out.println(Arrays.stream(a).mapToObj(String::valueOf).collect(Collectors.joining(" "))); }
+    static void ans(long[] a) { out.println(Arrays.stream(a).mapToObj(String::valueOf).collect(Collectors.joining(" "))); }
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        int n = nextInt();
         // 処理はここから
+        out.println(n);
+        out.flush();
     }
 }
 `;
